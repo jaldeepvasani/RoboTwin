@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RoboTwin.Api/RoboTwin.Api.csproj" />
+    <Project Path="src/RoboTwin.Core/RoboTwin.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RoboTwin.Tests/RoboTwin.Tests.csproj" />
+  </Folder>
+</Solution>
