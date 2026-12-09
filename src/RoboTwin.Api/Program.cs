@@ -10,6 +10,9 @@ builder.Services.AddSingleton<ForwardKinematicsSolver>();
 builder.Services.AddSingleton<RobotSimulationEngine>();
 builder.Services.AddHostedService<TelemetryBroadcastService>();
 
+builder.Services.AddSingleton<MqttTelemetryPublisherService>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<MqttTelemetryPublisherService>());
+
 builder.Services.AddSignalR()
     .AddJsonProtocol(options =>
     {
@@ -27,6 +30,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.MapGet("/api/telemetry", (RobotSimulationEngine engine) => Results.Ok(engine.GetCurrentSnapshot()));
+app.MapGet("/api/mqtt/status", (MqttTelemetryPublisherService mqtt) => Results.Ok(mqtt.GetStatus()));
 app.MapHub<RobotTelemetryHub>("/hubs/telemetry");
 
 app.Run();
