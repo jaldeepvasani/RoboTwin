@@ -2,6 +2,8 @@
 
 ![.NET CI](https://github.com/jaldeepvasani/RoboTwin/actions/workflows/ci.yml/badge.svg)
 
+**Live Interactive Demo:** https://robotwin.onrender.com/ *(Free cloud instance — allow ~30s cold start on initial load)*
+
 A lightweight, web-based **3D Industrial Robot Digital Twin & Telemetry Dashboard** built with **C# / .NET 11**, **ASP.NET Core SignalR**, and **Three.js**. Inspired by industrial virtual commissioning workflows, RoboTwin decouples deterministic kinematics and cycle simulation in a testable .NET class library from real-time 30 Hz WebSocket visualization in the browser.
 
 ![RoboTwin 3D Cell](docs/preview.png)
